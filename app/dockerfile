@@ -1,0 +1,20 @@
+# 1. Usamos una versión de Python ligera como base
+FROM python:3.11-slim
+
+# 2. Le decimos a Docker en qué carpeta interna va a trabajar
+WORKDIR /app
+
+# 3. Copiamos la lista de librerías que necesitamos instalar
+COPY requirements.txt .
+
+# 4. Instalamos esas librerías (como FastAPI, PostgreSQL, etc.)
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 5. Copiamos todo nuestro código de Python adentro del contenedor
+COPY . .
+
+# 6. Exponemos el puerto 8000, que es el que usa FastAPI por defecto
+EXPOSE 8000
+
+# 7. El comando final que encenderá el servidor cuando inicie el contenedor
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
